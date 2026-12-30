@@ -1,0 +1,21 @@
+# Pinned dependency manifest (tree example).  Copy to
+# deps/dependency.pin in your repo, adjust DEP_SOURCE_REPO/DEP_URL/
+# DEP_DEST/DEP_HASH_PATHS, then run your fetch wrapper with
+# --update-pin once to fill in the real hashes from the source HEAD.
+DEP_NAME=my-dependency
+DEP_KIND=tree
+DEP_COMMIT=0000000000000000000000000000000000000000
+DEP_TREE_SHA256=0000000000000000000000000000000000000000000000000000000000000000
+DEP_TARBALL_SHA256=
+DEP_SOURCE_REPO=../MyDependency
+DEP_URL=https://github.com/Example/MyDependency/archive/%COMMIT%.tar.gz
+DEP_DEST=third_party/my-dependency
+DEP_HASH_PATHS=lib tools
+DEP_VALIDATE_CMD=make check
+DEP_GITIGNORE=1
+# Single-file variant instead of the tree fields above:
+#   DEP_KIND=file
+#   DEP_FILE_SHA256=<sha256 of the one file>
+#   DEP_FILE=lib/one.sh
+#   DEP_DEST=lib/vendor/one.sh
+#   DEP_GITIGNORE=0        (when the vendored file IS committed)
